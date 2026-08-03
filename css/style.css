@@ -1,0 +1,155 @@
+@import url(./normalize.css);
+
+@font-face {
+	font-family: 'dejavuSans';
+	src: url('../fonts/dejavusans-webfont.woff2') format('woff2'),
+         url('../fonts/dejavusans-webfont.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+}
+
+.hidden{
+    display: none;
+}
+
+html{
+    font-family: dejavuSans;
+}
+
+a{
+    color: darkorange;
+    transition: .4s
+}
+
+a:hover{
+    color: white;
+}
+a:visited{
+    color: darkred;
+}
+
+img{
+    width: 100%;
+    height: auto;
+}
+
+header, footer{
+    background-color: #E6E8E6;
+    padding: 15px;
+    text-shadow: 0 0 5px black;
+    text-align: center;
+}
+
+h1{
+    margin: 0;
+}
+
+body{
+    background-color: #3B1F2B;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.wrapper{
+    background-color: #887880;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+main{
+    padding: 15px;
+}
+
+h2{
+    color: gainsboro;
+    text-shadow: 1px 1px 1px black;
+}
+
+.cards{
+    border: 1px solid gainsboro;
+    background-color: rgba(0, 0, 0,.15);
+    padding: 15px;
+    border-radius: 15px;
+}
+
+h3{
+    color: gainsboro;
+    text-shadow: 1px 1px 1px black;
+}
+
+table {
+    width: 100%;
+    max-width: 500px;
+    border-collapse: collapse;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.95rem;
+    border: 2px solid #4f4f4f;
+    overflow: hidden;
+}
+
+thead {
+    background-color: #4d6862;
+    color: white;
+}
+
+thead td {
+    font-weight: bold;
+    text-align: center;
+    padding: 10px;
+    border: 1px solid #bcbcbc;
+}
+
+tbody td,
+tfoot td {
+    padding: 8px 12px;
+    border: 1px solid #bcbcbc;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f3f3f3;
+}
+tbody tr:nth-child(odd) {
+    background-color: white;
+}
+
+tbody td:first-child,
+tfoot td:first-child {
+    text-align: left;
+}
+
+tbody td:last-child,
+tfoot td:last-child {
+    text-align: right;
+    font-weight: bold;
+}
+
+
+tfoot {
+    background-color: #4d6862;
+    color: white;
+    font-weight: bold;
+}
+
+tfoot td {
+    border-top: 2px solid #3b524d;
+    font-size: 1rem;
+}
+
+.target {
+    color: #2e7d32;
+    text-shadow: 1px 1px 2px black;
+}
+
+.negative {
+    color: #c62828;
+}
+
+
+
+@media(min-width:700px){
+
+}
