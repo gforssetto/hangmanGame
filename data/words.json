@@ -1,0 +1,34 @@
+[
+    {
+        "word": "javascript",
+        "hint": "A programming language commonly used on websites."
+    },
+    {
+        "word": "browser",
+        "hint": "A program used to access websites."
+    },
+    {
+        "word": "computer",
+        "hint": "An electronic device used to process information."
+    },
+    {
+        "word": "internet",
+        "hint": "A global network that connects computers."
+    },
+    {
+        "word": "keyboard",
+        "hint": "A device used to type letters and numbers."
+    },
+    {
+        "word": "function",
+        "hint": "A reusable block of JavaScript code."
+    },
+    {
+        "word": "variable",
+        "hint": "A named container used to store a value."
+    },
+    {
+        "word": "website",
+        "hint": "A collection of pages available online."
+    }
+]

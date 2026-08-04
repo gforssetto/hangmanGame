@@ -1,155 +1,291 @@
-@import url(./normalize.css);
-
+@import url("./normalize.css");
 @font-face {
-	font-family: 'dejavuSans';
-	src: url('../fonts/dejavusans-webfont.woff2') format('woff2'),
-         url('../fonts/dejavusans-webfont.woff') format('woff');
-    font-weight: bold;
-    font-style: normal;
+  font-family: "dejavuSans";
+  src: url("../fonts/dejavusans-webfont.woff2") format("woff2"), url("../fonts/dejavusans-webfont.woff") format("woff");
+  font-weight: bold;
+  font-style: normal;
+}
+* {
+  box-sizing: border-box;
 }
 
-.hidden{
-    display: none;
+.hidden {
+  display: none;
 }
 
-html{
-    font-family: dejavuSans;
+html {
+  font-family: "dejavuSans", Arial, Helvetica, sans-serif;
 }
 
-a{
-    color: darkorange;
-    transition: .4s
+body {
+  min-height: 100vh;
+  margin: 0;
+  background-color: #3b1f2b;
+  display: flex;
+  justify-content: center;
 }
 
-a:hover{
-    color: white;
-}
-a:visited{
-    color: darkred;
-}
-
-img{
-    width: 100%;
-    height: auto;
+img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
-header, footer{
-    background-color: #E6E8E6;
-    padding: 15px;
-    text-shadow: 0 0 5px black;
-    text-align: center;
+button,
+input {
+  font: inherit;
 }
 
-h1{
-    margin: 0;
+body > .wrapper {
+  width: 100%;
+  max-width: 900px;
+  min-height: 100vh;
+  background-color: #887880;
+  display: flex;
+  flex-direction: column;
 }
 
-body{
-    background-color: #3B1F2B;
-    display: flex;
-    justify-content: center;
-    min-height: 100vh;
+header,
+footer {
+  background-color: #e6e8e6;
+  padding: 15px;
+  text-align: center;
 }
 
-.wrapper{
-    background-color: #887880;
-    max-width: 600px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 15px;
+header h1 {
+  margin: 0;
+  color: #1f1f1f;
+  text-shadow: 1px 1px 2px white;
+}
+header p {
+  margin: 8px 0 0;
+  color: #1f1f1f;
 }
 
-main{
-    padding: 15px;
+footer {
+  margin-top: auto;
+  color: #1f1f1f;
 }
 
-h2{
-    color: gainsboro;
-    text-shadow: 1px 1px 1px black;
+main {
+  flex-grow: 1;
+  padding: 15px;
+}
+main > .wrapper {
+  max-width: none;
+  background-color: transparent;
+  display: block;
 }
 
-.cards{
-    border: 1px solid gainsboro;
-    background-color: rgba(0, 0, 0,.15);
-    padding: 15px;
-    border-radius: 15px;
+h2 {
+  margin-top: 0;
+  color: gainsboro;
+  text-shadow: 1px 1px 1px black;
 }
 
-h3{
-    color: gainsboro;
-    text-shadow: 1px 1px 1px black;
+.game {
+  border: 1px solid gainsboro;
+  background-color: rgba(0, 0, 0, 0.18);
+  padding: 15px;
+  border-radius: 15px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
 }
 
-table {
-    width: 100%;
-    max-width: 500px;
-    border-collapse: collapse;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 0.95rem;
-    border: 2px solid #4f4f4f;
-    overflow: hidden;
+.hangman {
+  border: 1px solid gainsboro;
+  background-color: rgba(0, 0, 0, 0.18);
+  padding: 15px;
+  border-radius: 15px;
+  text-align: center;
+}
+.hangman h2 {
+  margin-bottom: 15px;
+}
+.hangman img {
+  width: min(100%, 320px);
+  margin: 0 auto;
+  border-radius: 10px;
+  background-color: #e6e8e6;
+  padding: 10px;
 }
 
-thead {
-    background-color: #4d6862;
-    color: white;
+.gameContent {
+  border: 1px solid gainsboro;
+  background-color: rgba(0, 0, 0, 0.18);
+  padding: 15px;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
-thead td {
-    font-weight: bold;
-    text-align: center;
-    padding: 10px;
-    border: 1px solid #bcbcbc;
+.hint,
+.word {
+  background-color: rgba(255, 255, 255, 0.12);
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+}
+.hint h2,
+.word h2 {
+  margin-bottom: 8px;
+}
+.hint p,
+.word p {
+  margin: 0;
 }
 
-tbody td,
-tfoot td {
-    padding: 8px 12px;
-    border: 1px solid #bcbcbc;
+#hintText {
+  color: white;
+  line-height: 1.5;
 }
 
-tbody tr:nth-child(even) {
-    background-color: #f3f3f3;
-}
-tbody tr:nth-child(odd) {
-    background-color: white;
-}
-
-tbody td:first-child,
-tfoot td:first-child {
-    text-align: left;
+#wordDisplay {
+  color: white;
+  font-size: clamp(1.5rem, 6vw, 2.5rem);
+  letter-spacing: 8px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
-tbody td:last-child,
-tfoot td:last-child {
-    text-align: right;
-    font-weight: bold;
+#guessForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+#guessForm label {
+  color: white;
+}
+#guessForm input {
+  width: 100%;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  padding: 10px;
+  background-color: white;
+  color: #1f1f1f;
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 1.25rem;
+  outline: none;
+}
+#guessForm input:focus {
+  border-color: #4d6862;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+}
+#guessForm input:disabled {
+  background-color: lightgray;
+  cursor: not-allowed;
 }
 
-
-tfoot {
-    background-color: #4d6862;
-    color: white;
-    font-weight: bold;
+#guessButton {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  background-color: #4d6862;
+  color: white;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+}
+#guessButton:hover {
+  background-color: rgb(55.3038674033, 74.6961325967, 70.3867403315);
+  transform: translateY(-2px);
+}
+#guessButton:active {
+  transform: translateY(0);
+}
+#guessButton:disabled {
+  background-color: gray;
+  cursor: not-allowed;
+  transform: none;
 }
 
-tfoot td {
-    border-top: 2px solid #3b524d;
-    font-size: 1rem;
+.gameInfo {
+  padding: 12px;
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.12);
+  color: white;
+}
+.gameInfo p {
+  margin: 5px 0;
+}
+.gameInfo span {
+  font-weight: bold;
 }
 
-.target {
-    color: #2e7d32;
-    text-shadow: 1px 1px 2px black;
+#gameMessage {
+  min-height: 25px;
+  margin: 0;
+  color: white;
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: bold;
+}
+#gameMessage.success {
+  color: rgb(100.3947368421, 198.1052631579, 105.3421052632);
+}
+#gameMessage.error {
+  color: rgb(230.7142857143, 134.7857142857, 134.7857142857);
 }
 
-.negative {
-    color: #c62828;
+#playAgainButton {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  background-color: #2e7d32;
+  color: white;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+}
+#playAgainButton:hover {
+  background-color: rgb(32.2807017544, 87.7192982456, 35.0877192982);
+  transform: translateY(-2px);
+}
+#playAgainButton:active {
+  transform: translateY(0);
+}
+#playAgainButton:disabled {
+  background-color: gray;
+  cursor: not-allowed;
+  transform: none;
+}
+#playAgainButton {
+  width: 100%;
+}
+#playAgainButton[hidden] {
+  display: none;
 }
 
-
-
-@media(min-width:700px){
-
+@media (min-width: 700px) {
+  main {
+    padding: 25px;
+  }
+  .game {
+    grid-template-columns: minmax(250px, 0.85fr) minmax(320px, 1.15fr);
+    align-items: stretch;
+    padding: 25px;
+  }
+  .hangman,
+  .gameContent {
+    padding: 20px;
+  }
+  #guessForm {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+  #guessForm label {
+    grid-column: 1/-1;
+  }
+  #guessForm input {
+    min-width: 0;
+  }
+  #guessForm button {
+    min-width: 120px;
+  }
 }

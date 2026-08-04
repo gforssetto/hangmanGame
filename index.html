@@ -5,26 +5,97 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="./css/style.css">
-    <script defer src="./scripts/Cards.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script defer src="./scripts/hangman.js"></script>
+    <script defer src="./scripts/dom.js"></script>
     <script defer src="./scripts/main.js"></script>
-    <title>Guilherme Assignment8</title>
+    <title>Guilherme Hangman Project</title>
 </head>
 
 <body>
     <div class="wrapper">
+
         <header>
-            <h1>Assignment 8</h1>
+            <h1>Hangman Game</h1>
+            <p>Guess the word before the hangman is complete!</p>
         </header>
+
         <main>
             <section class="wrapper">
-                <section class="cards">
+
+                <section class="game">
+
+                    <section class="hangman">
+                        <h2>Hangman</h2>
+
+                        <img src="./imgs/hangman-0.jpg" alt="Empty hangman" id="hangmanImage">
+                    </section>
+
+                    <section class="gameContent">
+
+                        <div class="hint">
+                            <h2>Hint</h2>
+                            <p id="hintText">
+                                The hint will appear here.
+                            </p>
+                        </div>
+
+                        <div class="word">
+                            <h2>Word</h2>
+
+                            <p id="wordDisplay">
+                                _ _ _ _ _
+                            </p>
+                        </div>
+
+                        <form id="guessForm">
+
+                            <label for="letterInput">
+                                Enter a letter:
+                            </label>
+
+                            <input type="text" id="letterInput" name="letterInput" maxlength="1" autocomplete="off"
+                                required>
+
+                            <button type="submit" id="guessButton">
+                                Guess
+                            </button>
+
+                        </form>
+
+                        <section class="gameInfo">
+
+                            <p>
+                                Incorrect guesses:
+                                <span id="incorrectGuessCount">0</span>
+                                /
+                                <span id="maximumGuessCount">6</span>
+                            </p>
+
+                            <p>
+                                Guessed letters:
+                                <span id="guessedLetters">None</span>
+                            </p>
+
+                        </section>
+
+                        <p id="gameMessage"></p>
+
+                        <button type="button" id="playAgainButton" hidden>
+                            Play Again
+                        </button>
+
+                    </section>
 
                 </section>
+
             </section>
         </main>
+
         <footer>
             COMP2132
         </footer>
+
     </div>
 </body>
 
