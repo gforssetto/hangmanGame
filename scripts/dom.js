@@ -1,4 +1,4 @@
-// DOM elements
+// jquery DOM selectors
 const $wordDisplay = $("#wordDisplay")
 const $hintText = $("#hintText")
 const $hangmanImage = $("#hangmanImage")
@@ -10,8 +10,17 @@ const $letterInput = $("#letterInput")
 const $guessButton = $("#guessButton")
 const $playAgainButton = $("#playAgainButton")
 
+// functions to update DOM
 function updateWordDisplay(hiddenWord) {
+
+    $wordDisplay.stop(true, true)
+
+    $wordDisplay.hide()
+
     $wordDisplay.text(hiddenWord.join(" "))
+
+    $wordDisplay.fadeIn(300)
+
 }
 
 function updateHint(hint) {
